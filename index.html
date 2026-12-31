@@ -171,11 +171,82 @@ body.espelho .convite, body.espelho .cartao, body.espelho .passo{left:80px}
 @keyframes chega{from{transform:translateY(60px) scale(.9);opacity:0}}
 .confete{position:absolute;top:-40px;width:14px;height:24px;border-radius:3px;z-index:80;animation:cair linear infinite;pointer-events:none}
 @keyframes cair{to{transform:translate3d(var(--dx),1240px,0) rotate(var(--giro))}}
+
+/* ---------- telas que se alternam ----------
+   O telao, o alerta do LivePix e o cartao do QR nunca saem da tela nem ficam atras da passagem. */
+.relogio{transform-origin:0 0}
+.telao,.telao iframe{transition:top .8s cubic-bezier(.7,0,.2,1),height .8s cubic-bezier(.7,0,.2,1),transform .8s cubic-bezier(.7,0,.2,1)}
+.telao{z-index:52}
+.cartao{z-index:52}
+body.marcando .telao,body.marcando .cartao{z-index:auto}
+.fantasma{transition:font-size .8s}
+.ranking{transition:opacity .4s}
+body[data-tela]:not([data-tela="telao"]) .relogio{transform:scale(.6)}
+body[data-tela]:not([data-tela="telao"]) .telao{top:716px;height:238px}
+body[data-tela]:not([data-tela="telao"]) .telao iframe{transform:scale(1.25)!important}
+body[data-tela]:not([data-tela="telao"]) .fantasma{font-size:60px}
+body[data-tela]:not([data-tela="telao"]) .ranking{opacity:0}
+.quadro{position:absolute;left:80px;top:326px;width:1160px;height:368px;border-radius:36px;overflow:hidden;display:none;box-shadow:0 30px 70px rgba(20,29,69,.2)}
+body.espelho .quadro{left:680px}
+.quadro.on{display:block}
+.chapeu{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:8px 18px;font-size:17px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+
+/* mundo */
+.q-mundo{background:linear-gradient(135deg,#16204C,#0E1637);color:#fff}
+.q-mundo .chapeu{position:absolute;left:34px;top:28px;background:var(--ouro2);color:var(--tinta)}
+.q-mundo canvas{position:absolute;right:20px;top:26px;width:792px;height:318px}
+.mprox{position:absolute;left:34px;top:92px;width:330px}
+.mprox small,.mja small{display:block;font-size:19px;color:rgba(255,255,255,.72)}
+.mprox strong{display:block;font-size:40px;line-height:1.12;font-weight:800;margin-top:6px;letter-spacing:-.02em}
+.mprox b{display:block;font-size:46px;font-weight:800;color:var(--ouro2);margin-top:4px}
+.mja{position:absolute;left:34px;bottom:26px;width:330px}
+.mja div{display:flex;gap:10px;margin-top:10px}
+.mja img{width:46px;height:34px;object-fit:cover;border-radius:6px;animation:chega .7s cubic-bezier(.2,.9,.2,1) both}
+.onda{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#fff}
+.onda::before,.onda::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--ouro2);animation:onda 2s ease-out infinite}
+.onda::after{animation-delay:1s}
+@keyframes onda{from{transform:scale(1);opacity:1}to{transform:scale(4);opacity:0}}
+
+/* ano */
+.q-ano{background:#fff;border:1px solid var(--linha)}
+.q-ano .chapeu{position:absolute;left:34px;top:28px;background:var(--marinho);color:#fff}
+.q-ano .resta{position:absolute;right:38px;top:31px;font-size:24px;color:var(--suave)}
+.q-ano .resta b{color:var(--tinta);font-weight:800}
+.pct{position:absolute;left:34px;top:76px;font-size:122px;line-height:1.15;font-weight:800;letter-spacing:-.03em;white-space:nowrap;display:flex}
+.pct i{font-style:normal;width:.68em;text-align:center}
+.pct i.v{width:.3em}
+.pct i.fim{width:auto;margin-left:.12em;color:var(--ouro)}
+.pct-l{position:absolute;right:38px;top:134px;font-size:28px;line-height:1.3;text-align:right;color:var(--suave)}
+.dias{position:absolute;left:36px;right:36px;bottom:32px;display:grid;grid-template-columns:repeat(61,1fr);gap:4px}
+.dias i{aspect-ratio:1;border-radius:3px;background:var(--ouro2);animation:nasce .5s cubic-bezier(.2,.9,.2,1) both}
+.dias i.hoje{background:var(--vivo);animation:nasce .5s both,pisca 1s 1.6s ease-in-out infinite}
+@keyframes nasce{from{transform:scale(0)}}
+
+/* chamada */
+.q-chamada{background:linear-gradient(120deg,var(--ouro2),#FFB13D);color:var(--tinta);display:none;place-items:center;text-align:center}
+.q-chamada.on{display:grid}
+.raios{position:absolute;left:50%;top:50%;width:1700px;height:1700px;margin:-850px 0 0 -850px;background:repeating-conic-gradient(rgba(255,255,255,.26) 0 9deg,transparent 9deg 18deg);animation:girar 50s linear infinite}
+.frase{position:relative;font-size:84px;line-height:1.1;font-weight:800;letter-spacing:-.03em;width:1040px}
+.frase span{display:inline-block;margin:0 .13em;animation:salta .7s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes salta{from{transform:translateY(90px) rotate(8deg) scale(.6);opacity:0}}
+
+/* passagens de uma tela para outra */
+.passagem{position:absolute;inset:0;z-index:51;pointer-events:none;overflow:hidden;visibility:hidden}
+.passagem.on{visibility:visible}
+.passagem i{position:absolute;display:block}
+.p-faixas i{left:-30%;right:-30%;top:-10%;bottom:-10%;transform:translateX(-125%) skewX(-14deg);animation:varre 1.5s cubic-bezier(.7,0,.2,1) both}
+.p-persiana i{left:0;right:0;transform:scaleY(0);transform-origin:50% 0;animation:persiana 1.5s cubic-bezier(.7,0,.2,1) both}
+@keyframes persiana{0%{transform:scaleY(0)}44%,56%{transform:scaleY(1.02)}57%{transform-origin:50% 100%}100%{transform:scaleY(0);transform-origin:50% 100%}}
+.p-circulo i{left:50%;top:50%;width:2300px;height:2300px;margin:-1150px;border-radius:50%;animation:circulo 1.5s cubic-bezier(.7,0,.2,1) both}
+@keyframes circulo{0%{transform:scale(0);opacity:1}46%,56%{transform:scale(1);opacity:1}100%{transform:scale(1.05);opacity:0}}
+#fundoFogos{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none;opacity:.75}
 </style>
 </head>
 <body data-tema="0">
 <div id="palco">
   <div class="bolha b1"></div><div class="bolha b2"></div><div class="bolha b3"></div>
+
+  <canvas id="fundoFogos" width="1920" height="1080"></canvas>
 
   <header class="topo">
     <div class="aovivo"><span class="selo"><i></i>Ao vivo</span><span class="nome">Virada 2027</span></div>
@@ -227,6 +298,21 @@ body.espelho .convite, body.espelho .cartao, body.espelho .passo{left:80px}
 
   <footer class="faixa"><div class="trilho" id="trilho"></div></footer>
 
+  <!-- telas que se alternam no lugar do telao grande -->
+  <section class="quadro q-mundo" id="q-mundo">
+    <canvas id="mapa" width="1584" height="636"></canvas><div class="onda" id="onda"></div>
+    <span class="chapeu">★ 2027 pelo mundo</span>
+    <div class="mprox"><small>Próxima virada</small><strong id="mpCidade"></strong><b id="mpTempo"></b></div>
+    <div class="mja" id="mja"><small>Já é 2027 em</small><div id="mjaB"></div></div>
+  </section>
+  <section class="quadro q-ano" id="q-ano">
+    <span class="chapeu">2026 está acabando</span><span class="resta">Faltam <b id="segs"></b> segundos</span>
+    <div class="pct" id="pct"></div><div class="pct-l">de 2026<br>já passou</div>
+    <div class="dias" id="dias"></div>
+  </section>
+  <section class="quadro q-chamada" id="q-chamada"><div class="raios"></div><div class="frase" id="frase"></div></section>
+  <div class="passagem" id="passagem"></div>
+
   <div class="vinheta" id="vinheta"><div class="pano"></div><div class="vtxt"><small id="vPeq"></small><strong id="vGde"></strong><em id="vExtra"></em></div></div>
   <div class="final" id="final"><div class="anel" id="anel"></div><div class="num" id="num"></div></div>
   <div class="festa" id="festa">
@@ -252,6 +338,8 @@ body.espelho .convite, body.espelho .cartao, body.espelho .passo{left:80px}
     alerta: { largura: 640, altura: 220, escala: 1.75, descer: 28 },
     ranking: { largura: 760, altura: 92, escala: 0.7 },   // janela do ranking dentro da faixa branca
     trocaDeLado: 300,                   // a cada quantos segundos o layout faz a transicao e troca de lado (0 = nunca)
+    // Telas que se alternam: [nome, segundos]. Vazio = so a tela do telao.
+    telas: [['telao', 40], ['mundo', 25], ['chamada', 12], ['telao', 40], ['ano', 20], ['chamada', 12]],
     // Contadores da live: a chave do YouTube NUNCA fica gravada aqui, so vem no fim do endereco (&yt=CHAVE).
     // Sem &live=ID_DO_VIDEO, a pagina acha sozinha a live que estiver no ar no canal, inclusive depois de recomecar.
     canal: 'UC0W3cx1ZYX8CTVEculAkovw',
@@ -393,22 +481,24 @@ body.espelho .convite, body.espelho .cartao, body.espelho .passo{left:80px}
   function bandeira(iso) { return CONFIG.bandeiras + iso + '.svg'; }
   function marco(pequeno, grande, extra, iso) {
     if (ocupada) return; ocupada = true;
+    document.body.classList.add('marcando');
     var g = el('vGde');
     el('vPeq').textContent = pequeno;
     g.style.fontSize = grande.length <= 9 ? '210px' : grande.length <= 14 ? '150px' : '112px';
     g.innerHTML = (iso ? '<img alt="" src="' + bandeira(iso) + '">' : '') + grande;
     el('vExtra').innerHTML = extra || '';
     vinheta.className = 'vinheta marco';
-    setTimeout(function () { vinheta.className = 'vinheta'; ocupada = false; }, 5100);
+    setTimeout(function () { vinheta.className = 'vinheta'; ocupada = false; document.body.classList.remove('marcando'); }, 5100);
   }
   function trocarDeLado() {
     if (ocupada) return; ocupada = true;
+    document.body.classList.add('marcando');
     vinheta.className = 'vinheta varre';
     setTimeout(function () {
       document.body.classList.toggle('espelho');
       document.body.dataset.tema = (Number(document.body.dataset.tema) + 1) % 3;
     }, 850);
-    setTimeout(function () { vinheta.className = 'vinheta'; ocupada = false; }, 1800);
+    setTimeout(function () { vinheta.className = 'vinheta'; ocupada = false; document.body.classList.remove('marcando'); }, 1800);
   }
   var MARCOS = [[1800, '30 minutos'], [600, '10 minutos'], [300, '5 minutos'], [60, '1 minuto']];
   for (var h = 23; h >= 1; h--) MARCOS.push([h * 3600, h + (h > 1 ? ' horas' : ' hora')]);
@@ -625,6 +715,100 @@ body.espelho .convite, body.espelho .cartao, body.espelho .passo{left:80px}
         if (Date.now() - ultimoOk > 180000) mostrar(null);        // numero velho some depois de 3 minutos
       }).then(function () { setTimeout(laco, espera * 1000); });
     })();
+  })();
+
+  /* ---------- telas que se alternam ---------- */
+  (function () {
+    var INICIO = Date.UTC(2026, 0, 1, 3, 0, 0), DIA = 86400000, tela = 'telao', vez = 0;
+    // Mapa: um ponto a cada 2,5 graus de terra firme; a letra diz o fuso (minutos em relacao ao UTC em 01/01/2027)
+    var FUSOS = [-360, -420, -240, -120, 0, 180, 420, 540, 720, -540, -300, 300, 600, 660, 60, 120, 480, 240, 360, -210, -480, 210, 270, 330, 345, 390, -180, 570, 630, 780], MAPA = '.23A.2A.B.2BA.2A.8C3D16E.32F3.12G6.27/.22A4.8A2.A.12D14.29F2.10G11H.11H.15/I.8J.15A3B2.3B2.A2K5.8D12.30F2.4L3.LG12H8.M5N3.11/.5J11BA7B2.B.B.4B3.K2.2K3.6D10.18O3PF4.6F.F3L.L.L3G10H10M3N9I7/I4.2J10B3A7B6A6.4K5.4D7.7E.11O5P2F2.F.2F8L7G10H10M3N8I8/.8J8B4A9B3A4.A.K.3K3.5D5.8E.11O4.P3F12L10G9H13M2N7I6./.6J10B6A12.7K2.9D3.19O5.2P3F10L12G8Q2H12M3N4.NI4.3/.7J4.6JB6A8K3.6K6.27O5.2P2F10L9G12Q5H6M4.7I.7/.8J.10B5A8K3A2.4K6.23E.4O.O.2P3F10RL7SG9Q8H6M2.7I3.7/.20B4A7K8.K5C4.19E2.E.3O6F10R2L10G8Q7H7M3.6I2.8/.21B4A7K15C2T.20E3O8P5F3R3L12G7Q5H4Q3H2M3.16/.22B2UBA6K12.K.2T3.19O11P7F3L16G3Q6HQ7HM3.16/.22U4B6A4K9C.25O9P4.P.F4R.L12S4GQ15M2.17/.22U3B7A5K7.27O4.O.O3P2.5F3.L12S6Q15M.3H.14/.22U4B6A5K6.25EO4.4O2.OP2F.F2.FR3.2L6S10Q13H.4H.15/.23U3B6A5K5.26EO3.6O.P.2F7VR.2L8S6Q11.3H.5H.15/.23U3B5A7K4.30O4.9F5V6L2W3LS2Q16.3H.2H2.16/.25UB5A7K3.28E2O5.10F4V6W4L3XQ16.5H.18/.25U.B3A8K.29E3O5P3.P3.P.F5V6W2L3X2Q17.23/.26UB2A5.5K.28EO7P10F5.V5L4X3Y2Q15.23/.28BA4.6K.26E3O7P10.F5.2V3L3X6YX3Z2Q8.24/.29BA3.33E5O6P9.F6R2.4X8SX2ZQ8.Q.23/.30A3.3A.28E7O8P7.F7R.4X7.2Z3G3.29/.30A4.AK.6KC.21E8O8P5.F6R.6X5.4ZG3.Q.28/.33A4.28E9O8P5F.F4.8X4.6ZG3.5Q.23/.36A3.26E7O9P6F4.11X2.7ZG4.4Q2.22/.42K.C.21E7O8P5F3.2F.10X2.7Z.G2.29/.39K.K2C5.19E6O9P4F6.19G.10Q.21/.41K4C4.19E5.O9P3F6.12X.7G.31/.41K4C4a3.24O5P5F5.20GQ.4Q2.25/.40K4C5a3.24O5P3F6.22GQ.2G2Q.25/.40K4C5a5.22O6P2F5.23G2.2G3.Q.3H2.18/.40K4C6a7.19O4P4F4.25G.6Q.5H2M2.14/.40K4C5a9.19O3P4F4.26G.12HM3.13/.40K5C4a9.19O4P4F3.31Q2.H.5M.15/.41K4C7a5.20O4P5F2.56/.41K3C8a4.21O4P7.3F.32b2.18/.43KC7a5.21O4P7.2F2.29Q3b3.2M.14/.44C7a5.21P3OP5.4F2.29Q3b4M3.13/.44aC2a2C2a5.21P9.3F2.27Q6b4M4.12/.44a10.24P8.3F2.26Q7b4M4.12/.44a9.25P7.32Q7b4M5.11/.43a9.27P6.33Q6c4N3M2.11/.43a9.27P5.34Q6c4N5.11/.43a8.28P3.36Q4.4c2N5.11/.43a6.79N4.12/.43a5.82N.11d./.42a4.84N.10d.2/.43a3.94d.3/.42a3.94d.4/.42a3.99/.42a2.4a.95/.43a2.99';
+    var ONDE = {"Kiritimati":[1.9,-157.4],"Auckland":[-36.8,174.8],"Apia":[-13.8,-171.8],"Nukualofa":[-21.1,-175.2],"Suva":[-18.1,178.4],"Sydney":[-33.9,151.2],"Melbourne":[-37.8,145],"Brisbane":[-27.5,153],"Port Moresby":[-9.4,147.2],"Tóquio":[35.7,139.7],"Seul":[37.6,127],"Pequim":[39.9,116.4],"Singapura":[1.3,103.8],"Manila":[14.6,121],"Hong Kong":[22.3,114.2],"Bangkok":[13.8,100.5],"Hanói":[21,105.8],"Jacarta":[-6.2,106.8],"Yangon":[16.8,96.2],"Daca":[23.8,90.4],"Katmandu":[27.7,85.3],"Nova Délhi":[28.6,77.2],"Mumbai":[19.1,72.9],"Islamabad":[33.7,73],"Malé":[4.2,73.5],"Cabul":[34.5,69.2],"Dubai":[25.2,55.3],"Teerã":[35.7,51.4],"Moscou":[55.8,37.6],"Istambul":[41,29],"Riade":[24.7,46.7],"Nairóbi":[-1.3,36.8],"Atenas":[38,23.7],"Cairo":[30,31.2],"Joanesburgo":[-26.2,28],"Tel Aviv":[32.1,34.8],"Kiev":[50.5,30.5],"Paris":[48.9,2.4],"Amsterdã":[52.4,4.9],"Berlim":[52.5,13.4],"Roma":[41.9,12.5],"Madri":[40.4,-3.7],"Luanda":[-8.8,13.2],"Londres":[51.5,-0.1],"Lisboa":[38.7,-9.1],"Dublin":[53.3,-6.3],"Ponta Delgada":[37.7,-25.7],"Praia":[14.9,-23.5],"Fernando de Noronha":[-3.9,-32.4],"Brasília":[-15.8,-47.9],"Buenos Aires":[-34.6,-58.4],"Montevidéu":[-34.9,-56.2],"Santiago":[-33.4,-70.7],"Manaus":[-3.1,-60],"La Paz":[-16.5,-68.1],"Caracas":[10.5,-66.9],"Nova York":[40.7,-74],"Bogotá":[4.7,-74.1],"Lima":[-12,-77],"Rio Branco":[-10,-67.8],"Cidade do México":[19.4,-99.1],"Chicago":[41.9,-87.6],"Denver":[39.7,-105],"Los Angeles":[34.1,-118.2],"Vancouver":[49.3,-123.1],"Anchorage":[61.2,-149.9],"Honolulu":[21.3,-157.9]};
+    var letras = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+    var pontos = [];
+    MAPA.split('/').forEach(function (linha, y) {
+      var x = 0;
+      linha.replace(/([A-Za-z.])(\d*)/g, function (_, c, n) {
+        for (n = +(n || 1); n--; x++) if (c !== '.') pontos.push([x, y, FUSOS[letras.indexOf(c)]]);
+      });
+    });
+    function proximo(t) { for (var i = 0; i < LUGARES.length; i++) if (LUGARES[i].quando > t) return LUGARES[i]; return null; }
+    function desenharMapa() {
+      var t = agora(), c = el('mapa').getContext('2d'), p = proximo(t), pisca = Math.floor(t / 1000) % 2;
+      c.clearRect(0, 0, 1584, 636);
+      pontos.forEach(function (d) {
+        var ja = ANO_NOVO_UTC - d[2] * 60000 <= t, vem = p && d[2] === p[0];
+        c.fillStyle = ja ? '#FFCB3D' : vem ? (pisca ? '#FF7A3D' : '#FFB089') : 'rgba(190,205,255,.30)';
+        c.beginPath(); c.arc(d[0] * 11 + 5.5, d[1] * 12 + 6, 4.4, 0, 6.2832); c.fill();
+      });
+      var o = el('onda'), l = p && ONDE[p[1]];
+      o.style.display = l ? 'block' : 'none';
+      if (l) { o.style.left = (348 + (l[1] + 180) / 2.5 * 5.5) + 'px'; o.style.top = (26 + (77.5 - l[0]) / 2.5 * 6) + 'px'; }
+      el('mpCidade').textContent = p ? p[1] : 'Todo mundo já virou!';
+      el('mpTempo').textContent = p ? hms(p.quando - t) : '';
+      var ja = LUGARES.filter(function (x) { return x.quando <= t; }).reverse(), vistos = {}, band = [];
+      ja.forEach(function (x) { if (!vistos[x[3]]) { vistos[x[3]] = 1; band.push(x[3]); } });
+      el('mja').style.visibility = band.length ? 'visible' : 'hidden';
+      var ch = band.slice(0, 5).join();
+      if (el('mjaB').dataset.ch !== ch) { el('mjaB').dataset.ch = ch; el('mjaB').innerHTML = band.slice(0, 5).map(function (b, i) { return '<img alt="" style="animation-delay:' + i * .12 + 's" src="' + bandeira(b) + '">'; }).join(''); }
+    }
+    function desenharAno() {
+      var t = agora(), v = Math.min(100, Math.floor((t - INICIO) / (ALVO - INICIO) * 1e8) / 1e6), cx = el('pct');
+      var txt = v.toFixed(6).replace('.', ',');
+      if (cx.children.length !== txt.length + 1) cx.innerHTML = txt.split('').map(function (c) { return '<i' + (c === ',' ? ' class="v"' : '') + '></i>'; }).join('') + '<i class="fim">%</i>';
+      for (var i = 0; i < txt.length; i++) if (cx.children[i].textContent !== txt[i]) cx.children[i].textContent = txt[i];
+      el('segs').textContent = Math.max(0, Math.ceil((ALVO - t) / 1000)).toLocaleString('pt-BR');
+    }
+    function montarDias() {
+      var hoje = Math.min(364, Math.floor((agora() - INICIO) / DIA)), h = '';
+      for (var i = 0; i < 365; i++) h += '<i' + (i === hoje ? ' class="hoje"' : '') + ' style="animation-delay:' + (.5 + i * .003).toFixed(3) + 's"></i>';
+      el('dias').innerHTML = h;
+    }
+    var antes = ['Comente de onde você está assistindo!', 'Deixe seu like pra 2027!', 'Chame a família pra virar com a gente!', 'Quem você quer abraçar na virada?'];
+    var depois = ['Feliz 2027! De onde você é?', 'Deixe seu like e comece bem 2027!', 'Conte seu primeiro plano do ano!'];
+    var iF = 0;
+    function falar() {
+      var L = estado === 'pos' ? depois : antes;
+      el('frase').innerHTML = L[iF++ % L.length].split(' ').map(function (w, i) { return '<span style="animation-delay:' + (.75 + i * .11).toFixed(2) + 's">' + w + '</span>'; }).join(' ');
+    }
+    var tipos = ['faixas', 'persiana', 'circulo'], iT = 0, cores = ['#FFCB3D', '#1E2B5A', '#FF7A3D', '#FFCB3D'];
+    function passar(meio) {
+      var tipo = tipos[iT++ % tipos.length], p = el('passagem'), h = '';
+      if (tipo === 'persiana') for (var i = 0; i < 9; i++) h += '<i style="top:' + i * 120 + 'px;height:121px;background:' + cores[i % 3] + ';animation-delay:' + (i * .02) + 's"></i>';
+      else cores.forEach(function (c, i) { h += '<i style="background:' + c + ';animation-delay:' + (i * .07) + 's"></i>'; });
+      p.innerHTML = h; p.className = 'passagem on p-' + tipo;
+      setTimeout(meio, 840);
+      setTimeout(function () { p.className = 'passagem'; p.innerHTML = ''; ocupada = false; }, 1800);
+    }
+    function mostrarTela(nome) {
+      tela = nome; document.body.dataset.tela = nome;
+      ['mundo', 'ano', 'chamada'].forEach(function (n) { el('q-' + n).classList.toggle('on', n === nome); });
+      if (nome !== 'telao') document.body.dataset.tema = (Number(document.body.dataset.tema) + 1) % 3;
+      pintarTela(true);
+    }
+    var segMapa = 0;
+    function pintarTela(ja) { var sg = Math.floor(agora() / 1000); if (tela === 'mundo') { if (ja || sg !== segMapa) { segMapa = sg; desenharMapa(); } } else if (tela === 'ano') desenharAno(); }
+    function ir(nome) {
+      if (nome === tela) return;
+      ocupada = true;
+      if (nome === 'ano') montarDias();
+      if (nome === 'chamada') falar();
+      passar(function () { mostrarTela(nome); fogos(el('fundoFogos'), 2600); });
+    }
+    // Nao troca de tela perto das vinhetas de hora, das viradas do mundo e da troca de lado (multiplos de 150 s)
+    function livre(s) { var r = s % 150; return !ocupada && !(estado !== 'pos' && (r < 8 || r > 142)); }
+    var lista = CONFIG.telas, ate = performance.now() + (lista.length ? lista[0][1] * 1000 : 0);
+    document.body.dataset.tela = 'telao';
+    if (!lista.length) return;
+    setInterval(function () {
+      pintarTela();
+      var s = Math.ceil((ALVO - agora()) / 1000);
+      if (s > 0 && s <= 100) { if (tela !== 'telao' && !ocupada) ir('telao'); ate = performance.now() + 8000; return; }   // reta final: so a contagem e o telao
+      if (el('festa').classList.contains('on')) { ate = performance.now() + 8000; return; }
+      if (performance.now() < ate || !livre(((s % 150) + 150) % 150)) return;
+      do { vez = (vez + 1) % lista.length; } while (estado === 'pos' && lista[vez][0] === 'ano');
+      ate = performance.now() + lista[vez][1] * 1000;
+      ir(lista[vez][0]);
+    }, 200);
   })();
 
   /* ---------- laco principal ---------- */
