@@ -68,9 +68,8 @@ body{color:var(--tinta);font-family:"Sora","Segoe UI",system-ui,-apple-system,Ar
 .pill{flex:none;display:flex;align-items:center;gap:10px;background:var(--ouro2);color:var(--tinta);border-radius:999px;padding:8px 18px;font-size:17px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
 .pill i{width:10px;height:10px;border-radius:50%;background:var(--vivo);animation:pisca 1.6s ease-in-out infinite}
 .pergunta{font-size:25px;font-weight:600;color:rgba(255,255,255,.9);white-space:nowrap}
-.fantasma{position:absolute;left:0;right:0;top:50%;margin-top:-40px;text-align:center;font-size:84px;font-weight:800;letter-spacing:-.02em;color:rgba(255,255,255,.07);animation:respira 7s ease-in-out infinite}
+.fantasma{position:absolute;left:0;right:0;top:50%;margin-top:-24px;text-align:center;font-size:84px;font-weight:800;letter-spacing:-.02em;color:rgba(255,255,255,.07);animation:respira 7s ease-in-out infinite}
 @keyframes respira{50%{color:rgba(255,255,255,.12)}}
-.rodape{position:absolute;left:0;right:0;bottom:28px;text-align:center;font-size:19px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5)}
 .telao iframe{position:absolute;left:50%;top:50%;border:0;background:transparent}
 
 /* ---------- ranking (faixa branca embaixo do telao) ---------- */
@@ -177,7 +176,6 @@ body.espelho .convite, body.espelho .cartao, body.espelho .passo{left:80px}
     <div class="luz" style="left:420px;top:260px;width:300px;height:300px;animation-duration:13s"></div>
     <div class="cab"><span class="pill"><i></i>Telão das mensagens</span><span class="pergunta" id="pergunta"></span></div>
     <div class="fantasma">sua mensagem aqui</div>
-    <div class="rodape" id="rodape"></div>
   </section>
 
   <div class="ranking"><span class="selo-r">★ Ranking da virada</span><div class="janela" id="janelaRanking"></div><span class="dica">Mande a sua e entre no ranking</span></div>
@@ -224,7 +222,7 @@ body.espelho .convite, body.espelho .cartao, body.espelho .passo{left:80px}
     ajuste: 0,                          // segundos para ADIANTAR o relogio e compensar o atraso da transmissao
     min: 0,                             // valor minimo da mensagem em R$ (0 = nao mostra)
     // O alerta do LivePix e uma faixa de 600 x 130 px centralizada: a janela dele tem folga e e ampliada 1,75x dentro do telao
-    alerta: { largura: 640, altura: 220, escala: 1.75, descer: 18 },
+    alerta: { largura: 640, altura: 220, escala: 1.75, descer: 28 },
     ranking: { largura: 760, altura: 92, escala: 0.7 },   // janela do ranking dentro da faixa branca
     trocaDeLado: 300                    // a cada quantos segundos o layout faz a transicao e troca de lado (0 = nunca)
   };
@@ -294,7 +292,6 @@ body.espelho .convite, body.espelho .cartao, body.espelho .passo{left:80px}
     fr.style.transform = 'scale(' + rk.escala + ')';
     el('janelaRanking').appendChild(fr);
   }
-  el('rodape').textContent = 'Envie pelo QR Code ou em ' + CONFIG.pagina;
 
   /* ---------- textos que giram ---------- */
   var perguntas = [
