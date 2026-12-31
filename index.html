@@ -51,6 +51,17 @@ body{color:var(--tinta);font-family:"Sora","Segoe UI",system-ui,-apple-system,Ar
 .mundo.pop{animation:popm 1s cubic-bezier(.2,.9,.2,1)}
 @keyframes popm{30%{transform:scale(1.1);background:var(--ouro2)}}
 
+/* ---------- contadores da live (assistindo e curtidas) ---------- */
+.contadores{display:flex;align-items:center;gap:26px;font-size:22px;color:var(--suave);white-space:nowrap}
+.contadores[hidden],.contadores span[hidden]{display:none}
+.contadores b{color:var(--tinta);font-weight:800;font-variant-numeric:tabular-nums;display:inline-block}
+.contadores b.pop{animation:popc .7s cubic-bezier(.2,.9,.2,1)}
+/* com os contadores na tela, o nome sai do topo para nao apertar a faixa das viradas */
+.topo.com-contadores{justify-content:flex-start;gap:28px}
+.topo.com-contadores .nome{display:none}
+.topo.com-contadores .topo-dir{margin-left:auto}
+@keyframes popc{35%{transform:scale(1.25)}}
+
 /* ---------- relogio ---------- */
 .relogio{position:absolute;left:80px;top:118px;width:1160px;transition:left .01s}
 .rotulo{font-size:30px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--suave)}
@@ -167,7 +178,8 @@ body.espelho .convite, body.espelho .cartao, body.espelho .passo{left:80px}
   <div class="bolha b1"></div><div class="bolha b2"></div><div class="bolha b3"></div>
 
   <header class="topo">
-    <div class="aovivo"><span class="selo"><i></i>Ao vivo</span>Virada 2027</div>
+    <div class="aovivo"><span class="selo"><i></i>Ao vivo</span><span class="nome">Virada 2027</span></div>
+    <div class="contadores" id="contadores" hidden><span id="cAssistindo" hidden><b></b> assistindo</span><span id="cCurtidas" hidden><b></b> <i style="font-style:normal"></i></span></div>
     <div class="topo-dir">
       <div class="mundo" id="mundo"><img id="mundoB" alt="" hidden><span class="mt" id="mundoT"></span><span class="mr" id="mundoR"></span></div>
       <div class="hora">Horário de Brasília <b id="hora">--:--</b></div>
@@ -240,6 +252,10 @@ body.espelho .convite, body.espelho .cartao, body.espelho .passo{left:80px}
     alerta: { largura: 640, altura: 220, escala: 1.75, descer: 28 },
     ranking: { largura: 760, altura: 92, escala: 0.7 },   // janela do ranking dentro da faixa branca
     trocaDeLado: 300,                   // a cada quantos segundos o layout faz a transicao e troca de lado (0 = nunca)
+    // Contadores da live: a chave do YouTube NUNCA fica gravada aqui, so vem no fim do endereco (&yt=CHAVE).
+    // Sem &live=ID_DO_VIDEO, a pagina acha sozinha a live que estiver no ar no canal, inclusive depois de recomecar.
+    canal: 'UC0W3cx1ZYX8CTVEculAkovw',
+    contadores: { aCada: 30, minimo: 1 },   // segundos entre consultas; numero abaixo do minimo nao aparece
     bandeiras: 'flags/'          // pasta ou endereco das bandeiras (arquivos xx.svg)
   };
 
@@ -560,6 +576,56 @@ body.espelho .convite, body.espelho .cartao, body.espelho .passo{left:80px}
     } else pintarMundo(null, '', '');
   }
   (function lacoMundo() { mundoTic(); setTimeout(lacoMundo, 1000 - (agora() % 1000) + 6); })();
+
+  /* ---------- contadores da live (YouTube Data API) ---------- */
+  (function () {
+    var chave = String(noFim.get('yt') || '').trim();
+    if (!/^[\w-]{30,60}$/.test(chave)) return;
+    var API = 'https://www.googleapis.com/youtube/v3/', C = CONFIG.contadores;
+    var idValido = function (v) { return /^[\w-]{11}$/.test(v || '') ? v : ''; };
+    var video = idValido(noFim.get('live')), ultimoOk = 0, espera = C.aCada;
+    function pedir(caminho, dados) {
+      dados.key = chave;
+      return fetch(API + caminho + '?' + new URLSearchParams(dados)).then(function (r) {
+        if (!r.ok) throw new Error('YouTube ' + r.status);
+        return r.json();
+      });
+    }
+    function estado(ids) {
+      return pedir('videos', { part: 'snippet,statistics,liveStreamingDetails', id: ids }).then(function (d) {
+        return (d.items || []).filter(function (v) { return v.snippet && v.snippet.liveBroadcastContent === 'live'; })[0] || null;
+      });
+    }
+    function procurar() {   // a live no ar aparece entre os envios mais recentes do canal
+      return pedir('playlistItems', { part: 'contentDetails', playlistId: 'UU' + CONFIG.canal.slice(2), maxResults: 10 }).then(function (d) {
+        var ids = (d.items || []).map(function (i) { return i.contentDetails.videoId; }).join(',');
+        return ids ? estado(ids) : null;
+      });
+    }
+    function pintar(id, valor) {
+      var cx = el(id), b = cx.querySelector('b'), n = parseInt(valor, 10), ver = isFinite(n) && n >= C.minimo;
+      cx.hidden = !ver;
+      if (!ver) return false;
+      var txt = n.toLocaleString('pt-BR');
+      if (b.textContent !== txt) { b.textContent = txt; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
+      var rot = cx.querySelector('i'); if (rot) rot.textContent = n === 1 ? 'curtida' : 'curtidas';
+      return true;
+    }
+    function mostrar(v) {
+      var a = pintar('cAssistindo', v && v.liveStreamingDetails && v.liveStreamingDetails.concurrentViewers);
+      var c = pintar('cCurtidas', v && v.statistics && v.statistics.likeCount);
+      el('contadores').hidden = !(a || c);
+      el('contadores').parentNode.classList.toggle('com-contadores', a || c);
+    }
+    (function laco() {
+      (video ? estado(video).then(function (v) { return v || procurar(); }) : procurar()).then(function (v) {
+        video = v ? v.id : ''; ultimoOk = Date.now(); espera = C.aCada; mostrar(v);
+      }).catch(function () {
+        espera = Math.min(espera * 2, 600);                       // cota ou rede: espera mais a cada falha
+        if (Date.now() - ultimoOk > 180000) mostrar(null);        // numero velho some depois de 3 minutos
+      }).then(function () { setTimeout(laco, espera * 1000); });
+    })();
+  })();
 
   /* ---------- laco principal ---------- */
   function tic() {
